@@ -24,7 +24,7 @@ jobs:
           mkdir -p vendor
           cp node_modules/chess.js/dist/esm/chess.js vendor/
           cp node_modules/chess.js/LICENSE vendor/chess-LICENSE.txt
-          ENGINE=$(find node_modules/stockfish/bin -name '*lite-single*.js' | head -1)
+          ENGINE=$(find node_modules/stockfish -type f -name '*lite-single*.js' | head -1)
           test -n "$ENGINE"
           cp "$ENGINE" vendor/stockfish.js
           cp "${ENGINE%.js}.wasm" vendor/stockfish.wasm
