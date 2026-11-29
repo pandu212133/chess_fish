@@ -32,3 +32,10 @@ check('NVIDIA auth diagnostic',async()=>assert53.rejects(nvidiaRequest('fake','m
 check('NVIDIA GET discovery headers',async()=>{const r=await nvidiaRequest('fake','models',null,async(u,o)=>{assert53.equal(o.headers['Content-Type'],undefined);return {ok:true,json:async()=>({data:[]})}});assert53.deepEqual(r.data,[])});
 check('NVIDIA CORS diagnostic',async()=>assert53.rejects(nvidiaRequest('fake','models',null,async()=>{throw new TypeError('failed')}),/CORS/));
 check('Coach terminal position',()=>{const g={board:()=>[],fen:()=> '8/8/8/8/8/8/8/8 w - - 0 50',isGameOver:()=>true,isCheckmate:()=>true};assert53.match(teaching(g,null,null,null).summary,/Checkmate/)});
+import {facts} from './coach.mjs';
+const fixture=(pieces,attacks={})=>({board:()=>[pieces],attackers:(s,c)=>attacks[s+c]||[]});
+const p=(square,type,color='w')=>({square,type,color});
+for(const [label,tag,ps,att] of [
+ ['isolated','isolated pawn',[p('d4','p')]],['doubled','doubled pawns',[p('d4','p'),p('d3','p')]],['passed','passed pawn',[p('d5','p'),p('h7','p','b')]],['open','open file',[p('a1','r')]],['semi-open','semi-open file',[p('a1','r'),p('a7','p','b')]],['loose','loose piece',[p('a1','r')],{a1b:['a8']}],['fork candidate','double attack',[p('e4','n'),p('f6','q','b'),p('d6','r','b')],{f6w:['e4'],d6w:['e4']}],['bishop pair','bishop pair',[p('c1','b'),p('f1','b')]]])test('offline '+label,()=>assert.ok(facts(fixture(ps,att)).some(x=>x.tag===tag)));
+test('blocked passer not passed',()=>assert.ok(!facts(fixture([p('d4','p'),p('e6','p','b')])).some(x=>x.tag==='passed pawn'&&x.color==='w')));
+test('defended piece not loose',()=>assert.ok(!facts(fixture([p('a1','r')],{a1b:['a8'],a1w:['b1']})).some(x=>x.tag==='loose piece')));

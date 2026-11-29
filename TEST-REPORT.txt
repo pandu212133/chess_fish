@@ -2,166 +2,226 @@ TAP version 13
 # Subtest: multi PGN
 ok 1 - multi PGN
   ---
-  duration_ms: 1.242679
+  duration_ms: 1.64
   type: 'test'
   ...
 # Subtest: white loss
 ok 2 - white loss
   ---
-  duration_ms: 0.185881
+  duration_ms: 0.33692
   type: 'test'
   ...
 # Subtest: black loss
 ok 3 - black loss
   ---
-  duration_ms: 0.183197
+  duration_ms: 0.147473
   type: 'test'
   ...
 # Subtest: classification
 ok 4 - classification
   ---
-  duration_ms: 0.212992
+  duration_ms: 0.174474
   type: 'test'
   ...
 # Subtest: archive format
 ok 5 - archive format
   ---
-  duration_ms: 0.280665
+  duration_ms: 1.317533
   type: 'test'
   ...
 # Subtest: wrong account
 ok 6 - wrong account
   ---
-  duration_ms: 0.194795
+  duration_ms: 0.104408
   type: 'test'
   ...
 # Subtest: repetition schedule
 ok 7 - repetition schedule
   ---
-  duration_ms: 0.255266
+  duration_ms: 0.150959
   type: 'test'
   ...
 # Subtest: score sign
 ok 8 - score sign
   ---
-  duration_ms: 0.367435
+  duration_ms: 0.281536
   type: 'test'
   ...
 # Subtest: mate and bounds
 ok 9 - mate and bounds
   ---
-  duration_ms: 0.502429
+  duration_ms: 0.631465
   type: 'test'
   ...
 # Subtest: vault round trip and wrong password
 ok 10 - vault round trip and wrong password
   ---
-  duration_ms: 160.479186
+  duration_ms: 159.879701
   type: 'test'
   ...
 # Subtest: today local
 ok 11 - today local
   ---
-  duration_ms: 0.605195
+  duration_ms: 0.635651
   type: 'test'
   ...
 # Subtest: three days cross month
 ok 12 - three days cross month
   ---
-  duration_ms: 0.1655
+  duration_ms: 0.176667
   type: 'test'
   ...
 # Subtest: week Monday
 ok 13 - week Monday
   ---
-  duration_ms: 0.153282
+  duration_ms: 0.129186
   type: 'test'
   ...
 # Subtest: last games after format filter
 ok 14 - last games after format filter
   ---
-  duration_ms: 0.165941
+  duration_ms: 0.134634
   type: 'test'
   ...
 # Subtest: custom inclusive
 ok 15 - custom inclusive
   ---
-  duration_ms: 0.100141
+  duration_ms: 0.094843
   type: 'test'
   ...
 # Subtest: account and color
 ok 16 - account and color
   ---
-  duration_ms: 0.083006
+  duration_ms: 0.089175
   type: 'test'
   ...
 # Subtest: clock mainline ignores variations
 ok 17 - clock mainline ignores variations
   ---
-  duration_ms: 0.901684
+  duration_ms: 1.172053
   type: 'test'
   ...
 # Subtest: clock display missing
 ok 18 - clock display missing
   ---
-  duration_ms: 0.094683
+  duration_ms: 0.119941
   type: 'test'
   ...
 # Subtest: personal evaluation
 ok 19 - personal evaluation
   ---
-  duration_ms: 0.063506
+  duration_ms: 0.066811
   type: 'test'
   ...
 # Subtest: opening grouped by color
 ok 20 - opening grouped by color
   ---
-  duration_ms: 0.135375
+  duration_ms: 0.163868
   type: 'test'
   ...
 # Subtest: training targets weakest phase
 ok 21 - training targets weakest phase
   ---
-  duration_ms: 0.298051
+  duration_ms: 0.300345
   type: 'test'
   ...
 # Subtest: NVIDIA missing key
 ok 22 - NVIDIA missing key
   ---
-  duration_ms: 0.353194
+  duration_ms: 0.634279
   type: 'test'
   ...
 # Subtest: NVIDIA auth diagnostic
 ok 23 - NVIDIA auth diagnostic
   ---
-  duration_ms: 0.262207
+  duration_ms: 0.426805
   type: 'test'
   ...
 # Subtest: NVIDIA GET discovery headers
 ok 24 - NVIDIA GET discovery headers
   ---
-  duration_ms: 0.156838
+  duration_ms: 0.635811
   type: 'test'
   ...
 # Subtest: NVIDIA CORS diagnostic
 ok 25 - NVIDIA CORS diagnostic
   ---
-  duration_ms: 0.180523
+  duration_ms: 0.50923
   type: 'test'
   ...
 # Subtest: Coach terminal position
 ok 26 - Coach terminal position
   ---
-  duration_ms: 0.309568
+  duration_ms: 0.580629
   type: 'test'
   ...
-1..26
-# tests 26
+# Subtest: offline isolated
+ok 27 - offline isolated
+  ---
+  duration_ms: 0.584734
+  type: 'test'
+  ...
+# Subtest: offline doubled
+ok 28 - offline doubled
+  ---
+  duration_ms: 0.315888
+  type: 'test'
+  ...
+# Subtest: offline passed
+ok 29 - offline passed
+  ---
+  duration_ms: 0.248696
+  type: 'test'
+  ...
+# Subtest: offline open
+ok 30 - offline open
+  ---
+  duration_ms: 0.22459
+  type: 'test'
+  ...
+# Subtest: offline semi-open
+ok 31 - offline semi-open
+  ---
+  duration_ms: 0.201335
+  type: 'test'
+  ...
+# Subtest: offline loose
+ok 32 - offline loose
+  ---
+  duration_ms: 0.156617
+  type: 'test'
+  ...
+# Subtest: offline fork candidate
+ok 33 - offline fork candidate
+  ---
+  duration_ms: 0.159
+  type: 'test'
+  ...
+# Subtest: offline bishop pair
+ok 34 - offline bishop pair
+  ---
+  duration_ms: 0.066751
+  type: 'test'
+  ...
+# Subtest: blocked passer not passed
+ok 35 - blocked passer not passed
+  ---
+  duration_ms: 0.156186
+  type: 'test'
+  ...
+# Subtest: defended piece not loose
+ok 36 - defended piece not loose
+  ---
+  duration_ms: 0.215376
+  type: 'test'
+  ...
+1..36
+# tests 36
 # suites 0
-# pass 26
+# pass 36
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 231.677557
-5.3: 26 Node unit tests executed; NVIDIA tests use mocked responses; coaching terminal test uses a stub. No live NVIDIA credentials, physical iOS, browser layout or engine integration test executed for this release. Prior version tests are not claimed as new results.
+# duration_ms 247.289103
+Scope: existing 26 tests plus 10 new fixture-based detector tests. No physical iOS, live browser, or full engine integration test in this release. chess.js dependency unavailable in local npm cache; workflow installs it. NVIDIA legacy module retained solely for old tests, not deployed or called by UI.
