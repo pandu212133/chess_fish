@@ -1,2 +1,3 @@
-# chess_fish
-ch
+# SmallFish Next (independent prototype)
+Create a public GitHub repository, upload all files including .github/workflows/pages.yml, choose Settings > Pages > Source > GitHub Actions, then run Deploy chess PWA under Actions. Open the deployed URL in Safari and Add to Home Screen. First load needs internet. Offline cache installation depends on browser storage.
+Engine: stockfish@19.0.1, GPLv3, corresponding source and build instructions: https://github.com/nmrugg/stockfish.js and https://www.npmjs.com/package/stockfish/v/19.0.1 . Chess rules: chess.js@1.4.0 BSD-2-Clause https://github.com/jhlywa/chess.js . Independent app, not official SmallFish. For analysis outside live competitive games. Browser and deployment not tested here. GitHub workflow downloads dependencies at build time; no backend or key required.
