@@ -1,0 +1,11 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {splitPGN,loss,grade,archiveGame,due,parseInfo,seal,unseal,phase} from './core.mjs';
+test('multi PGN',()=>assert.equal(splitPGN('[Event "A"]\n1. e4 *\n[Event "B"]\n1. d4 *').length,2));
+test('white loss',()=>assert.equal(loss(100,-50,'w'),150));
+test('black loss',()=>assert.equal(loss(-100,50,'b'),150));
+test('classification',()=>assert.equal(grade(200),'Blunder'));
+test('archive format',()=>assert.equal(archiveGame({white:{username:'X',result:'win'},black:{username:'Y'},time_class:'blitz',url:'x'},'x').format,'blitz'));
+test('wrong account',()=>assert.equal(archiveGame({white:{username:'x'},black:{username:'y'}},'z'),null));
+test('repetition schedule',()=>assert.equal(due({stage:1},true,0).due,259200000));
+test('score sign',()=>assert.equal(parseInfo('info depth 12 score cp 50 pv e7e5','x b').cp,-50));
+test('mate and bounds',()=>{assert.equal(parseInfo('info depth 12 score mate 2 pv e7e5','x b').mate,-2);assert.equal(parseInfo('info depth 12 score cp 50 lowerbound pv e7e5','x b'),null)});
+test('vault round trip and wrong password',async()=>{const v=await seal('test-key','passphrase');assert.equal(await unseal(v,'passphrase'),'test-key');await assert.rejects(unseal(v,'wrong'))});

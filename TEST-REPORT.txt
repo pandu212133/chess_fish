@@ -1,1 +1,107 @@
-V4.1: JavaScript syntax checks only. Browser, chess.js runtime, and physical iOS testing pending. Coach uses legal moves and engine PV; explanations are heuristic, not comprehensive strategic judgments.
+TAP version 13
+# Subtest: multi PGN
+ok 1 - multi PGN
+  ---
+  duration_ms: 1.157079
+  type: 'test'
+  ...
+# Subtest: white loss
+ok 2 - white loss
+  ---
+  duration_ms: 0.963066
+  type: 'test'
+  ...
+# Subtest: black loss
+ok 3 - black loss
+  ---
+  duration_ms: 0.089715
+  type: 'test'
+  ...
+# Subtest: classification
+ok 4 - classification
+  ---
+  duration_ms: 0.094413
+  type: 'test'
+  ...
+# Subtest: archive format
+ok 5 - archive format
+  ---
+  duration_ms: 0.559996
+  type: 'test'
+  ...
+# Subtest: wrong account
+ok 6 - wrong account
+  ---
+  duration_ms: 0.10596
+  type: 'test'
+  ...
+# Subtest: repetition schedule
+ok 7 - repetition schedule
+  ---
+  duration_ms: 0.109546
+  type: 'test'
+  ...
+# Subtest: score sign
+ok 8 - score sign
+  ---
+  duration_ms: 0.26432
+  type: 'test'
+  ...
+# Subtest: mate and bounds
+ok 9 - mate and bounds
+  ---
+  duration_ms: 0.412464
+  type: 'test'
+  ...
+# Subtest: vault round trip and wrong password
+ok 10 - vault round trip and wrong password
+  ---
+  duration_ms: 160.45993
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 225.840628
+
+Supplied Stockfish binary CLI smoke:
+Stockfish 18 Lite WASM by the Stockfish developers (see AUTHORS file)
+id name Stockfish 18 Lite WASM
+id author the Stockfish developers (see AUTHORS file)
+
+option name Threads type spin default 1 min 1 max 1
+option name Hash type spin default 16 min 1 max 33554432
+option name Clear Hash type button
+option name Ponder type check default false
+option name MultiPV type spin default 1 min 1 max 256
+option name Skill Level type spin default 20 min 0 max 20
+option name Move Overhead type spin default 10 min 0 max 5000
+option name nodestime type spin default 0 min 0 max 10000
+option name UCI_Chess960 type check default false
+option name UCI_LimitStrength type check default false
+option name UCI_Elo type spin default 1320 min 1320 max 3190
+option name UCI_ShowWDL type check default false
+option name EvalFile type string default nn-9067e33176e8.nnue
+option name EvalFileSmall type string default <empty>
+uciok
+readyok
+info string NNUE evaluation using nn-9067e33176e8.nnue (11MiB, (22528, 256, 15, 32, 1))
+info string Network replica 1: Local memory. Shared memory not supported by the OS. Local allocation fallback.
+info depth 1 seldepth 2 multipv 1 score cp 7 nodes 20 nps 1818 hashfull 0 time 11 pv d2d4
+info depth 2 seldepth 3 multipv 1 score cp 34 nodes 48 nps 4363 hashfull 0 time 11 pv d2d4
+info depth 3 seldepth 4 multipv 1 score cp 47 nodes 119 nps 9916 hashfull 0 time 12 pv d2d4
+info depth 4 seldepth 9 multipv 1 score cp 22 nodes 1375 nps 65476 hashfull 0 time 21 pv d2d4 d7d5 g2g3
+info depth 5 seldepth 7 multipv 1 score cp 20 nodes 2020 nps 91818 hashfull 0 time 22 pv e2e4 d7d5 e4d5 d8d5
+info depth 6 seldepth 9 multipv 1 score cp 21 nodes 2739 nps 105346 hashfull 0 time 26 pv e2e4 e7e6 d2d4 d7d5 e4d5 e6d5 d1e2 f8e7
+info depth 7 seldepth 9 multipv 1 score cp 21 nodes 2805 nps 107884 hashfull 0 time 26 pv e2e4 e7e6 d2d4 d7d5 e4d5 e6d5 d1e2 f8e7
+info depth 8 seldepth 12 multipv 1 score cp 21 nodes 2937 nps 101275 hashfull 0 time 29 pv e2e4 e7e6 d2d4 d7d5 e4d5 e6d5 d1e2 f8e7
+bestmove e2e4 ponder e7e6
+
+Bestmove observed: True
+
+JavaScript syntax checks passed for app.js, extra.js, sw.js. npm registry DNS unavailable in this environment; chess.js dependency could not be installed, so full browser runtime, PGN legal replay, service worker, IndexedDB, live Chess.com/NVIDIA and physical iOS tests were not executed. Ten unit tests are not ten end-to-end simulations. GitHub deployment not executed. Source integration is partial relative to approved ten-iteration scope.
