@@ -1,0 +1,12 @@
+10 static regression checks (not browser or engine simulations)
+PASS — JavaScript module syntax
+PASS — Service worker syntax
+PASS — DOM references and unique IDs
+PASS — Board geometry and SVG pieces
+PASS — Both layout modes
+PASS — PGN import and export controls
+PASS — Replay and branch controls
+PASS — Academy and calculation controls
+PASS — Cache version consistency
+PASS — Deployment inputs present
+Runtime tests blocked: npm registry DNS unavailable.
