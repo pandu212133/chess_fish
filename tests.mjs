@@ -9,3 +9,16 @@ test('repetition schedule',()=>assert.equal(due({stage:1},true,0).due,259200000)
 test('score sign',()=>assert.equal(parseInfo('info depth 12 score cp 50 pv e7e5','x b').cp,-50));
 test('mate and bounds',()=>{assert.equal(parseInfo('info depth 12 score mate 2 pv e7e5','x b').mate,-2);assert.equal(parseInfo('info depth 12 score cp 50 lowerbound pv e7e5','x b'),null)});
 test('vault round trip and wrong password',async()=>{const v=await seal('test-key','passphrase');assert.equal(await unseal(v,'passphrase'),'test-key');await assert.rejects(unseal(v,'wrong'))});
+import {bounds,selectGames,clocks,clockText,personalScore,openingStats,training} from './upgrade.mjs';
+const now=new Date(2026,11,1,12), games=[{date:new Date(2026,11,1,9).toISOString(),format:'rapid',color:'b',result:'win',user:'Pandu212',opening:'Italian'},{date:new Date(2026,10,30,9).toISOString(),format:'rapid',color:'w',result:'loss',user:'pandu212',opening:'Italian'},{date:new Date(2026,10,29,9).toISOString(),format:'blitz',color:'w',result:'win'}];
+test('today local',()=>assert.equal(selectGames(games,{range:'today',now}).length,1));
+test('three days cross month',()=>assert.equal(selectGames(games,{range:'3d',now}).length,3));
+test('week Monday',()=>assert.equal(selectGames(games,{range:'week',now}).length,2));
+test('last games after format filter',()=>assert.equal(selectGames(games,{range:'last5',format:'rapid',now}).length,2));
+test('custom inclusive',()=>assert.equal(selectGames(games,{range:'custom',from:'2026-11-30',to:'2026-11-30',now}).length,1));
+test('account and color',()=>assert.equal(selectGames(games,{user:'PANDU212',color:'b',now}).length,1));
+test('clock mainline ignores variations',()=>assert.deepEqual(clocks('1. e4 {[%clk 0:09:58]} (1. d4 {[%clk 0:00:01]}) e5 2.Nf3 {[%clk 0:09:50]}'),[598,null,590]));
+test('clock display missing',()=>{assert.equal(clockText(null),'—');assert.equal(clockText(65),'1:05')});
+test('personal evaluation',()=>assert.equal(personalScore(120,'b'),-120));
+test('opening grouped by color',()=>assert.equal(openingStats(games).length,3));
+test('training targets weakest phase',()=>{const t=training([{phase:'Opening',cp:10},{phase:'Endgame',cp:200}],61);assert.equal(t.worst,'Endgame');assert.equal(t.puzzles+t.focus+t.review,61)});
