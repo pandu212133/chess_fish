@@ -1,0 +1,44 @@
+name: Deploy chess PWA
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: |
+          npm install --no-save --ignore-scripts stockfish@18.0.0 chess.js@1.4.0
+          mkdir -p vendor
+          cp node_modules/chess.js/dist/esm/chess.js vendor/
+          cp node_modules/chess.js/LICENSE vendor/chess-LICENSE.txt
+          ENGINE=$(find node_modules/stockfish/bin -name '*lite-single*.js' | head -1)
+          test -n "$ENGINE"
+          cp "$ENGINE" vendor/stockfish.js
+          cp "${ENGINE%.js}.wasm" vendor/stockfish.wasm
+          cp "${ENGINE%.js}.wasm" "vendor/$(basename "${ENGINE%.js}.wasm")" || true
+          cp node_modules/stockfish/Copying.txt vendor/stockfish-LICENSE.txt || cp node_modules/stockfish/LICENSE vendor/stockfish-LICENSE.txt
+          mkdir -p site
+          cp index.html app.js sw.js manifest.json icon.svg README.md site/
+          cp -r vendor site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - uses: actions/deploy-pages@v4
+        id: deploy
