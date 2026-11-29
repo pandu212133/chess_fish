@@ -1,3 +1,47 @@
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
 name: Deploy chess PWA
 on: [push, workflow_dispatch]
 permissions:
@@ -11,17 +55,17 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
       - run: |
           node --test tests.mjs
           npm install --no-save --ignore-scripts stockfish@18.0.0 chess.js@1.4.0
           mkdir -p vendor site
           cp node_modules/chess.js/dist/esm/chess.js vendor/
           cp node_modules/chess.js/LICENSE vendor/chess-LICENSE.txt
-          ENGINE=$(find node_modules/stockfish -name '*lite-single*.js' | head -1)
+          ENGINE=$(find node_modules/stockfish -type f -name '*lite-single*.js' | sed -n '1p')
           if [ -z "$ENGINE" ]; then
             find node_modules/stockfish -type f
             echo 'Stockfish lite single engine not found' >&2
@@ -30,8 +74,10 @@ jobs:
           test -f "${ENGINE%.js}.wasm"
           cp "$ENGINE" vendor/stockfish.js
           cp "${ENGINE%.js}.wasm" vendor/stockfish.wasm
-          cp node_modules/stockfish/Copying.txt vendor/stockfish-LICENSE.txt || cp node_modules/stockfish/LICENSE vendor/stockfish-LICENSE.txt
-          cp index.html app.js extra.js core.mjs sw.js manifest.json icon.svg icon-192.png icon-512.png README.md sample-game.pgn site/
+          LICENSE=$(find node_modules/stockfish -type f \( -iname 'copying*' -o -iname 'license*' \) | sed -n '1p')
+          if [ -n "$LICENSE" ]; then cp "$LICENSE" vendor/stockfish-LICENSE.txt; fi
+          cp STOCKFISH-SOURCE.txt vendor/
+          cp index.html mobile.js mobile.css app.js extra.js upgrade.mjs core.mjs sw.js manifest.json icon.svg icon-192.png icon-512.png README.md sample-game.pgn site/
           cp -r vendor site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
