@@ -7,3 +7,6 @@ Tests: see TEST-REPORT.txt. Browser integration, actual GitHub deployment, Chess
 
 ## 5.2 mobile workspace
 Upload all files including mobile.js and mobile.css and replace .github/workflows/main.yml. Phones up to 600 CSS pixels use compact board workspace and a bottom sheet; tap handle to cycle collapsed/half/full or swipe handle. Engine, Coach, Review and Tools jump to existing controls. Desktop layout is restored on wider screens. Versioned service worker assets updated. Expanded sheet can cover board; collapse to resume board view. Existing storage keys retained. Browser test used isolated DOM without engine; full Safari and deployment tests pending.
+
+## 5.3 update
+Two-state mobile drawer, shrinking board, original offline strategic coaching heuristics, NVIDIA connection test and visible diagnostics. Enter a chat model ID manually if discovery fails. Direct browser requests can still be blocked by NVIDIA CORS; no proxy is bundled. No full chess book database is included. Existing storage is retained. Replace all files and workflow as before; back up first.

@@ -22,3 +22,13 @@ test('clock display missing',()=>{assert.equal(clockText(null),'—');assert.equ
 test('personal evaluation',()=>assert.equal(personalScore(120,'b'),-120));
 test('opening grouped by color',()=>assert.equal(openingStats(games).length,3));
 test('training targets weakest phase',()=>{const t=training([{phase:'Opening',cp:10},{phase:'Endgame',cp:200}],61);assert.equal(t.worst,'Endgame');assert.equal(t.puzzles+t.focus+t.review,61)});
+
+import {nvidiaRequest} from './nvidia.mjs';
+import {teaching} from './coach.mjs';
+import {test as check} from 'node:test';
+import assert53 from 'node:assert/strict';
+check('NVIDIA missing key',async()=>assert53.rejects(nvidiaRequest('', 'models'),/Unlock/));
+check('NVIDIA auth diagnostic',async()=>assert53.rejects(nvidiaRequest('fake','models',null,async()=>({ok:false,status:401})),/expired/));
+check('NVIDIA GET discovery headers',async()=>{const r=await nvidiaRequest('fake','models',null,async(u,o)=>{assert53.equal(o.headers['Content-Type'],undefined);return {ok:true,json:async()=>({data:[]})}});assert53.deepEqual(r.data,[])});
+check('NVIDIA CORS diagnostic',async()=>assert53.rejects(nvidiaRequest('fake','models',null,async()=>{throw new TypeError('failed')}),/CORS/));
+check('Coach terminal position',()=>{const g={board:()=>[],fen:()=> '8/8/8/8/8/8/8/8 w - - 0 50',isGameOver:()=>true,isCheckmate:()=>true};assert53.match(teaching(g,null,null,null).summary,/Checkmate/)});
