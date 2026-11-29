@@ -21,12 +21,17 @@ jobs:
           mkdir -p vendor site
           cp node_modules/chess.js/dist/esm/chess.js vendor/
           cp node_modules/chess.js/LICENSE vendor/chess-LICENSE.txt
-          ENGINE=$(find node_modules/stockfish/bin -name '*lite-single*.js' | head -1)
-          test -n "$ENGINE"
+          ENGINE=$(find node_modules/stockfish -name '*lite-single*.js' | head -1)
+          if [ -z "$ENGINE" ]; then
+            find node_modules/stockfish -type f
+            echo 'Stockfish lite single engine not found' >&2
+            exit 1
+          fi
+          test -f "${ENGINE%.js}.wasm"
           cp "$ENGINE" vendor/stockfish.js
           cp "${ENGINE%.js}.wasm" vendor/stockfish.wasm
           cp node_modules/stockfish/Copying.txt vendor/stockfish-LICENSE.txt || cp node_modules/stockfish/LICENSE vendor/stockfish-LICENSE.txt
-          cp index.html app.js extra.js core.mjs sw.js manifest.json icon.svg icon-192.png icon-512.png README.md site/
+          cp index.html app.js extra.js core.mjs sw.js manifest.json icon.svg icon-192.png icon-512.png README.md sample-game.pgn site/
           cp -r vendor site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
