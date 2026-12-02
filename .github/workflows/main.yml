@@ -33,7 +33,7 @@ jobs:
           LICENSE=$(find node_modules/stockfish -type f \( -iname 'copying*' -o -iname 'license*' \) | sed -n '1p')
           if [ -n "$LICENSE" ]; then cp "$LICENSE" vendor/stockfish-LICENSE.txt; fi
           cp STOCKFISH-SOURCE.txt vendor/
-          cp index.html mobile.js mobile.css app.js extra.js coach.mjs upgrade.mjs core.mjs sw.js manifest.json icon.svg icon-192.png icon-512.png README.md sample-game.pgn site/
+          cp index.html mobile.js mobile.css app.js extra.js coach.mjs upgrade.mjs core.mjs book-study.js sw.js manifest.json icon.svg icon-192.png icon-512.png README.md sample-game.pgn site/
           cp -r vendor site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
